@@ -22,7 +22,7 @@
         margin: 0;
         height: 100%;
         overflow: hidden;
-        background: #fdd4f2 url(assets/bg.jpg) center / cover no-repeat fixed;
+        background: #fdd4f2 url(assets/bg.jpg?v=3) center / cover no-repeat fixed;
         font-family: var(--helv);
         -webkit-font-smoothing: antialiased;
       }
@@ -46,9 +46,9 @@
 
       /* ---------- 로고 ---------- */
       #logo {
-        left: -16px;
-        top: -12px;
-        width: 857.5px;
+        left: -10px;
+        top: -10px;
+        width: 844.5px;
         z-index: 5;
         cursor: pointer;
         transition: transform 0.3s;
@@ -89,7 +89,7 @@
         top: 3px;
         width: 11px;
         height: 9px;
-        background: url(assets/heart_small.png) center / contain no-repeat;
+        background: url(assets/heart_small.png?v=3) center / contain no-repeat;
         opacity: 0;
         transform: scale(0.4);
         transition:
@@ -165,8 +165,8 @@
       /* main : collect! 하트 */
       #collect {
         left: 483px;
-        top: 196px;
-        width: 545.5px;
+        top: 197px;
+        width: 544px;
         cursor: pointer;
         transform-origin: 55% 55%;
         transition: transform 0.35s cubic-bezier(0.2, 1.6, 0.4, 1);
@@ -330,33 +330,33 @@
   </head>
   <body>
     <div id="stage">
-      <img id="logo" class="abs" src="assets/logo.png" alt="Cute♡Collect" data-go="main" />
+      <img id="logo" class="abs" src="assets/logo_main.png?v=3" alt="Cute♡Collect" data-go="main" />
 
       <!-- 왼쪽 메뉴 -->
       <div id="side" class="abs">
-        <img src="assets/side.png" alt="Cute♡Collect · concept · story · play video" />
+        <img src="assets/side.png?v=3" alt="Cute♡Collect · concept · story · play video" />
         <span class="hit title" data-go="main" title="home"></span>
         <span class="hit link c1" data-go="concept" style="top: 32px"></span>
         <span class="hit link c2" data-go="story" style="top: 53px"></span>
         <span class="hit link c3" data-go="video" style="top: 73px"></span>
       </div>
 
-      <img id="credit" class="abs" src="assets/credit.png" alt="designed by kangjooyeon" />
+      <img id="credit" class="abs" src="assets/credit.png?v=3" alt="designed by kangjooyeon" />
 
       <!-- 1. 메인 -->
       <section class="page" id="p-main">
-        <img id="collect" class="abs" src="assets/collect.png" alt="collect!" />
+        <img id="collect" class="abs" src="assets/collect_main.png?v=3" alt="collect!" />
         <div id="collect-hint" class="abs">click to open the app♡</div>
-        <img class="abs st" src="assets/st_plush.png" alt="" style="left: 353px; top: 260px; width: 220.5px" />
-        <img class="abs st" src="assets/st_man.png" alt="" style="left: 624px; top: 129.5px; width: 85.5px" />
-        <img class="abs st" src="assets/st_rilakkuma.png" alt="" style="left: 968.5px; top: 105px; width: 167.5px" />
-        <img class="abs st" src="assets/st_pretzel.png" alt="" style="left: 815px; top: 566.5px; width: 119px" />
-        <img class="abs st" src="assets/st_edelweiss.png" alt="" style="left: 469px; top: 641px; width: 247px" />
+        <img class="abs st" src="assets/st_plush.png?v=3" alt="" style="left: 353px; top: 260px; width: 220.5px" />
+        <img class="abs st" src="assets/st_man.png?v=3" alt="" style="left: 624px; top: 129.5px; width: 85.5px" />
+        <img class="abs st" src="assets/st_rilakkuma.png?v=3" alt="" style="left: 968.5px; top: 105px; width: 167.5px" />
+        <img class="abs st" src="assets/st_pretzel.png?v=3" alt="" style="left: 815px; top: 566.5px; width: 119px" />
+        <img class="abs st" src="assets/st_edelweiss.png?v=3" alt="" style="left: 469px; top: 641px; width: 247px" />
       </section>
 
       <!-- 2. concept -->
       <section class="page" id="p-concept">
-        <img id="concept-card" class="abs" src="assets/concept_card.png" alt="concept" />
+        <img id="concept-card" class="abs" src="assets/concept_card.png?v=3" alt="concept" />
       </section>
 
       <!-- 3. story (목업) -->
@@ -470,7 +470,7 @@
       const hs = [];
       for (let i = 0; i < 14; i++) {
         const el = document.createElement("img");
-        el.src = "assets/heart_small.png";
+        el.src = "assets/heart_small.png?v=3";
         el.alt = "";
         layer.appendChild(el);
         hs.push({
