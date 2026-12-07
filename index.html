@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Cute♡Collect — archive</title>
     <link rel="icon" href="data:," />
-    <link rel="stylesheet" href="style.css?v=6" />
+    <link rel="stylesheet" href="style.css?v=7" />
   </head>
   <body>
     <div id="stage">
@@ -40,27 +40,18 @@
 
       <!-- 3. story (목업) -->
       <section class="page" id="p-story">
-        <div class="card">
-          <div class="big">story</div>
-          <div class="body">
-            <div class="row">
-              <div><b>"친구 사진에 한마디씩 남기고 싶어"</b> → 어떤 말을 써도 끝에 ♡가 붙는 코멘트</div>
-            </div>
-            <div class="row">
-              <div><b>"내 점수만 들어가는 건 아쉬워"</b> → 친구도 점수를 주고, 평균으로 랭킹</div>
-            </div>
-            <div class="row">
-              <div><b>Safari와 홈 화면 앱을 다른 사람으로 인식</b> → 같은 닉네임이면 같은 계정으로 연결</div>
-            </div>
-            <div class="row">
-              <div><b>사진에 더 가볍게 반응하고 싶어</b> → 한 번 탭으로 붙이는 스티커</div>
-            </div>
-            <span class="soon">story — coming soon♡</span>
-          </div>
+        <!-- story 카드 5장 : 화살표로 넘겨 보기 -->
+        <div id="deck">
+          <img class="abs story-card" src="assets/story_1.png?v=7" alt="story 1" />
+          <img class="abs story-card" src="assets/story_2.png?v=7" alt="story 2 — collect" />
+          <img class="abs story-card" src="assets/story_3.png?v=7" alt="story 3 — share &amp; score" />
+          <img class="abs story-card" src="assets/story_4.png?v=7" alt="story 4 — develop" />
+          <img class="abs story-card" src="assets/story_5.png?v=7" alt="story 5" />
         </div>
+        <img id="prev" class="abs arrow" src="assets/arrow.png?v=7" alt="이전" />
+        <img id="next" class="abs arrow" src="assets/arrow.png?v=7" alt="다음" />
       </section>
 
-      <!-- 4. play video (목업) -->
       <section class="page" id="p-video">
         <img id="video-card" class="abs" src="assets/video_card.png?v=5" alt="play video" />
         <!-- 카드 안 흰 상자 자리에 영상 -->
@@ -73,6 +64,6 @@
 
     <div id="hearts"></div>
 
-    <script src="script.js?v=6"></script>
+    <script src="script.js?v=7"></script>
   </body>
 </html>

@@ -67,6 +67,32 @@ vid.addEventListener("error", () => {
     '<div style="height:100%;display:grid;place-items:center;color:#ff0090;font-weight:700;text-align:center">video coming soon♡<br><small>assets/cute_collect.mp4</small></div>';
 });
 
+// story 카드 넘기기 (화살표 / 키보드 ← →)
+const cards = [...document.querySelectorAll(".story-card")];
+const prevBtn = document.getElementById("prev");
+const nextBtn = document.getElementById("next");
+let si = 0;
+function showCard(n) {
+  if (n < 0 || n >= cards.length) return;
+  const dir = n > si ? 1 : -1;
+  cards.forEach((c, k) => {
+    c.classList.remove("on", "out-left");
+    if (k < n) c.classList.add("out-left");
+  });
+  cards[n].classList.add("on");
+  si = n;
+  prevBtn.classList.toggle("hide", si === 0);
+  nextBtn.classList.toggle("hide", si === cards.length - 1);
+}
+prevBtn.addEventListener("click", () => showCard(si - 1));
+nextBtn.addEventListener("click", () => showCard(si + 1));
+addEventListener("keydown", (e) => {
+  if (cur !== "story") return;
+  if (e.key === "ArrowRight") showCard(si + 1);
+  if (e.key === "ArrowLeft") showCard(si - 1);
+});
+showCard(0);
+
 // 앱처럼 작은 하트들이 떠다님
 const layer = document.getElementById("hearts");
 const hs = [];

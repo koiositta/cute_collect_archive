@@ -373,3 +373,62 @@ img {
   opacity: 0;
   pointer-events: none;
 }
+
+/* story : 카드 5장 넘기기 */
+.story-card {
+  left: 380.5px;
+  top: 129.5px;
+  width: 780px;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateX(60px) rotate(4deg) scale(0.94);
+  transition:
+    opacity 0.35s ease,
+    transform 0.5s cubic-bezier(0.2, 1.4, 0.4, 1);
+}
+.story-card.on {
+  opacity: 1;
+  transform: none;
+}
+.story-card.out-left {
+  transform: translateX(-60px) rotate(-4deg) scale(0.94);
+}
+/* 카드 양쪽 삼각형 */
+.arrow {
+  width: 46px;
+  z-index: 4;
+  cursor: pointer;
+  transition:
+    transform 0.25s cubic-bezier(0.2, 1.8, 0.4, 1),
+    opacity 0.25s;
+}
+#next {
+  left: 1135px;
+  top: 395px;
+  animation: nudge-r 1.6s ease-in-out infinite;
+}
+#prev {
+  left: 357px;
+  top: 508px;
+  animation: nudge-l 1.6s ease-in-out infinite;
+}
+@keyframes nudge-r {
+  0%, 100% { transform: translateX(0); }
+  50% { transform: translateX(5px); }
+}
+@keyframes nudge-l {
+  0%, 100% { transform: scaleX(-1) translateX(0); }
+  50% { transform: scaleX(-1) translateX(5px); }
+}
+#next:hover {
+  animation: none;
+  transform: scale(1.18);
+}
+#prev:hover {
+  animation: none;
+  transform: scaleX(-1) scale(1.18);
+}
+.arrow.hide {
+  opacity: 0;
+  pointer-events: none;
+}
