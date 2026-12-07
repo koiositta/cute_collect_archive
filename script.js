@@ -1,4 +1,7 @@
 // Cute♡Collect archive — 화면 맞추기 · 페이지 이동 · 영상 · 떠다니는 하트
+
+// collect! 하트를 누르면 열리는 베타 주소 (베타 폴더 위치가 다르면 여기만 바꿔요)
+const BETA_URL = "https://koiositta.github.io/jooyeon.hw/#cute%20collect";
 const W = 1176,
   H = 784;
 const stage = document.getElementById("stage");
@@ -37,16 +40,21 @@ function go(name, push = true) {
   document
     .querySelectorAll("#side .hit.link")
     .forEach((a) => a.classList.toggle("on", a.dataset.go === name));
-  if (push) history.replaceState(null, "", name === "main" ? location.pathname : "#" + name);
+  if (push)
+    history.replaceState(
+      null,
+      "",
+      name === "main" ? location.pathname : "#" + name,
+    );
 }
-document.querySelectorAll("[data-go]").forEach((el) =>
-  el.addEventListener("click", () => go(el.dataset.go)),
-);
+document
+  .querySelectorAll("[data-go]")
+  .forEach((el) => el.addEventListener("click", () => go(el.dataset.go)));
 go(location.hash.slice(1) || "main", false);
 
-// collect! 하트를 누르면 실제 앱 열기
+// collect! 하트를 누르면 베타 열기
 document.getElementById("collect").addEventListener("click", () => {
-  window.open("https://koiositta.github.io/cute_collect/", "_blank");
+  window.open(BETA_URL, "_blank");
 });
 
 // 영상: 파일이 있으면 재생, 없으면 안내
