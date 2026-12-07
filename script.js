@@ -42,11 +42,16 @@ function go(name, push = true) {
   document
     .querySelectorAll("#side .hit.link")
     .forEach((a) => a.classList.toggle("on", a.dataset.go === name));
-  if (push) history.replaceState(null, "", name === "main" ? location.pathname : "#" + name);
+  if (push)
+    history.replaceState(
+      null,
+      "",
+      name === "main" ? location.pathname : "#" + name,
+    );
 }
-document.querySelectorAll("[data-go]").forEach((el) =>
-  el.addEventListener("click", () => go(el.dataset.go)),
-);
+document
+  .querySelectorAll("[data-go]")
+  .forEach((el) => el.addEventListener("click", () => go(el.dataset.go)));
 go(location.hash.slice(1) || "main", false);
 
 // collect! 하트를 누르면 베타 열기

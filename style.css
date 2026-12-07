@@ -7,8 +7,9 @@
   --gray: #e6e6e6;
   --mint: #76ece4;
   --helv: "Helvetica Neue", Helvetica, Arial, sans-serif;
-  --cond: "HelveticaNeue-CondensedBold", "Helvetica Neue", Helvetica,
-    "Arial Narrow", Arial, sans-serif;
+  --cond:
+    "HelveticaNeue-CondensedBold", "Helvetica Neue", Helvetica, "Arial Narrow",
+    Arial, sans-serif;
 }
 html,
 body {
@@ -334,7 +335,10 @@ img {
   border-radius: 31px;
   overflow: hidden;
   background: #fff;
-  -webkit-mask-image: -webkit-radial-gradient(white, black); /* 사파리 둥근 모서리 */
+  -webkit-mask-image: -webkit-radial-gradient(
+    white,
+    black
+  ); /* 사파리 둥근 모서리 */
 }
 #vid {
   width: 100%;
@@ -354,7 +358,9 @@ img {
   box-shadow: none;
   background: url(assets/heart_small.png) center / contain no-repeat;
   filter: drop-shadow(0 0 0 #fff) drop-shadow(0 3px 0 #e8a8e5);
-  transition: transform 0.25s cubic-bezier(0.2, 1.8, 0.4, 1), opacity 0.3s;
+  transition:
+    transform 0.25s cubic-bezier(0.2, 1.8, 0.4, 1),
+    opacity 0.3s;
 }
 #vbox .play::after {
   content: "";
@@ -408,17 +414,27 @@ img {
   animation: nudge-r 1.6s ease-in-out infinite;
 }
 #prev {
-  left: 357px;
-  top: 508px;
+  left: 360px;
+  top: 504px;
   animation: nudge-l 1.6s ease-in-out infinite;
 }
 @keyframes nudge-r {
-  0%, 100% { transform: translateX(0); }
-  50% { transform: translateX(5px); }
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  50% {
+    transform: translateX(5px);
+  }
 }
 @keyframes nudge-l {
-  0%, 100% { transform: scaleX(-1) translateX(0); }
-  50% { transform: scaleX(-1) translateX(5px); }
+  0%,
+  100% {
+    transform: rotate(180deg) translateX(0);
+  }
+  50% {
+    transform: rotate(180deg) translateX(5px);
+  }
 }
 #next:hover {
   animation: none;
@@ -426,7 +442,7 @@ img {
 }
 #prev:hover {
   animation: none;
-  transform: scaleX(-1) scale(1.18);
+  transform: rotate(180deg) scale(1.18);
 }
 .arrow.hide {
   opacity: 0;
