@@ -7,9 +7,8 @@
   --gray: #e6e6e6;
   --mint: #76ece4;
   --helv: "Helvetica Neue", Helvetica, Arial, sans-serif;
-  --cond:
-    "HelveticaNeue-CondensedBold", "Helvetica Neue", Helvetica, "Arial Narrow",
-    Arial, sans-serif;
+  --cond: "HelveticaNeue-CondensedBold", "Helvetica Neue", Helvetica,
+    "Arial Narrow", Arial, sans-serif;
 }
 html,
 body {
@@ -335,10 +334,7 @@ img {
   border-radius: 31px;
   overflow: hidden;
   background: #fff;
-  -webkit-mask-image: -webkit-radial-gradient(
-    white,
-    black
-  ); /* 사파리 둥근 모서리 */
+  -webkit-mask-image: -webkit-radial-gradient(white, black); /* 사파리 둥근 모서리 */
 }
 #vid {
   width: 100%;
@@ -358,9 +354,7 @@ img {
   box-shadow: none;
   background: url(assets/heart_small.png) center / contain no-repeat;
   filter: drop-shadow(0 0 0 #fff) drop-shadow(0 3px 0 #e8a8e5);
-  transition:
-    transform 0.25s cubic-bezier(0.2, 1.8, 0.4, 1),
-    opacity 0.3s;
+  transition: transform 0.25s cubic-bezier(0.2, 1.8, 0.4, 1), opacity 0.3s;
 }
 #vbox .play::after {
   content: "";
@@ -380,25 +374,63 @@ img {
   pointer-events: none;
 }
 
-/* story : 카드 5장 넘기기 */
-.story-card {
-  left: 380.5px;
-  top: 129.5px;
-  width: 780px;
+/* concept · story : 카드 넘기기 */
+.deck-card {
+  position: absolute;
+  inset: 0;
   opacity: 0;
   pointer-events: none;
+  transform-origin: 770px 473px;
   transform: translateX(60px) rotate(4deg) scale(0.94);
   transition:
     opacity 0.35s ease,
     transform 0.5s cubic-bezier(0.2, 1.4, 0.4, 1);
 }
-.story-card.on {
+.deck-card.on {
   opacity: 1;
   transform: none;
 }
-.story-card.out-left {
+.deck-card.out-left {
   transform: translateX(-60px) rotate(-4deg) scale(0.94);
 }
+.card-img {
+  position: absolute;
+  left: 380.5px;
+  top: 129.5px;
+  width: 780px;
+}
+
+/* concept 2번 카드 흰 상자 안 앱 화면 (알아서 바뀜) */
+.slides {
+  position: absolute;
+  left: 530.7px;
+  top: 333.5px;
+  width: 192.4px;
+  height: 400px;
+  transform: rotate(9.87deg);
+  border-radius: 30px;
+  overflow: hidden;
+  background: #fff;
+  -webkit-mask-image: -webkit-radial-gradient(white, black);
+}
+.slides img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+  opacity: 0;
+  transform: scale(1.04);
+  transition:
+    opacity 0.7s ease,
+    transform 2.6s ease-out;
+}
+.slides img.on {
+  opacity: 1;
+  transform: scale(1);
+}
+
 /* 카드 양쪽 삼각형 */
 .arrow {
   width: 46px;
@@ -408,39 +440,29 @@ img {
     transform 0.25s cubic-bezier(0.2, 1.8, 0.4, 1),
     opacity 0.25s;
 }
-#next {
+.arrow.next {
   left: 1135px;
   top: 395px;
   animation: nudge-r 1.6s ease-in-out infinite;
 }
-#prev {
+.arrow.prev {
   left: 360px;
   top: 504px;
   animation: nudge-l 1.6s ease-in-out infinite;
 }
 @keyframes nudge-r {
-  0%,
-  100% {
-    transform: translateX(0);
-  }
-  50% {
-    transform: translateX(5px);
-  }
+  0%, 100% { transform: translateX(0); }
+  50% { transform: translateX(5px); }
 }
 @keyframes nudge-l {
-  0%,
-  100% {
-    transform: rotate(180deg) translateX(0);
-  }
-  50% {
-    transform: rotate(180deg) translateX(5px);
-  }
+  0%, 100% { transform: rotate(180deg) translateX(0); }
+  50% { transform: rotate(180deg) translateX(5px); }
 }
-#next:hover {
+.arrow.next:hover {
   animation: none;
   transform: scale(1.18);
 }
-#prev:hover {
+.arrow.prev:hover {
   animation: none;
   transform: rotate(180deg) scale(1.18);
 }

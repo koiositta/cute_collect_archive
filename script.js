@@ -42,16 +42,11 @@ function go(name, push = true) {
   document
     .querySelectorAll("#side .hit.link")
     .forEach((a) => a.classList.toggle("on", a.dataset.go === name));
-  if (push)
-    history.replaceState(
-      null,
-      "",
-      name === "main" ? location.pathname : "#" + name,
-    );
+  if (push) history.replaceState(null, "", name === "main" ? location.pathname : "#" + name);
 }
-document
-  .querySelectorAll("[data-go]")
-  .forEach((el) => el.addEventListener("click", () => go(el.dataset.go)));
+document.querySelectorAll("[data-go]").forEach((el) =>
+  el.addEventListener("click", () => go(el.dataset.go)),
+);
 go(location.hash.slice(1) || "main", false);
 
 // collect! 하트를 누르면 베타 열기
@@ -72,31 +67,46 @@ vid.addEventListener("error", () => {
     '<div style="height:100%;display:grid;place-items:center;color:#ff0090;font-weight:700;text-align:center">video coming soon♡<br><small>assets/cute_collect.mp4</small></div>';
 });
 
-// story 카드 넘기기 (화살표 / 키보드 ← →)
-const cards = [...document.querySelectorAll(".story-card")];
-const prevBtn = document.getElementById("prev");
-const nextBtn = document.getElementById("next");
-let si = 0;
-function showCard(n) {
-  if (n < 0 || n >= cards.length) return;
-  const dir = n > si ? 1 : -1;
-  cards.forEach((c, k) => {
-    c.classList.remove("on", "out-left");
-    if (k < n) c.classList.add("out-left");
-  });
-  cards[n].classList.add("on");
-  si = n;
-  prevBtn.classList.toggle("hide", si === 0);
-  nextBtn.classList.toggle("hide", si === cards.length - 1);
-}
-prevBtn.addEventListener("click", () => showCard(si - 1));
-nextBtn.addEventListener("click", () => showCard(si + 1));
-addEventListener("keydown", (e) => {
-  if (cur !== "story") return;
-  if (e.key === "ArrowRight") showCard(si + 1);
-  if (e.key === "ArrowLeft") showCard(si - 1);
+// concept · story 카드 넘기기 (화살표 / 키보드 ← →)
+const decks = {};
+document.querySelectorAll(".deck").forEach((sec) => {
+  const cards = [...sec.querySelectorAll(".deck-card")];
+  const prev = sec.querySelector(".arrow.prev");
+  const next = sec.querySelector(".arrow.next");
+  const d = { i: 0 };
+  d.show = (n) => {
+    if (n < 0 || n >= cards.length) return;
+    cards.forEach((c, k) => {
+      c.classList.remove("on", "out-left");
+      if (k < n) c.classList.add("out-left");
+    });
+    cards[n].classList.add("on");
+    d.i = n;
+    prev.classList.toggle("hide", n === 0);
+    next.classList.toggle("hide", n === cards.length - 1);
+  };
+  prev.addEventListener("click", () => d.show(d.i - 1));
+  next.addEventListener("click", () => d.show(d.i + 1));
+  d.show(0);
+  decks[sec.id.replace("p-", "")] = d;
 });
-showCard(0);
+addEventListener("keydown", (e) => {
+  const d = decks[cur];
+  if (!d) return;
+  if (e.key === "ArrowRight") d.show(d.i + 1);
+  if (e.key === "ArrowLeft") d.show(d.i - 1);
+});
+
+// concept 2번 카드: 앱 화면 사진이 2.6초마다 슥슥 바뀜
+document.querySelectorAll(".slides").forEach((box) => {
+  const imgs = [...box.querySelectorAll("img")];
+  let k = 0;
+  setInterval(() => {
+    imgs[k].classList.remove("on");
+    k = (k + 1) % imgs.length;
+    imgs[k].classList.add("on");
+  }, 2600);
+});
 
 // 앱처럼 작은 하트들이 떠다님
 const layer = document.getElementById("hearts");
