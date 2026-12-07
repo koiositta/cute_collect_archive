@@ -22,7 +22,7 @@
         margin: 0;
         height: 100%;
         overflow: hidden;
-        background: #fdd4f2 url(assets/bg.jpg) 0 0 / 1176px 784px repeat;
+        background: #fdd4f2 url(assets/bg.jpg) center / cover no-repeat fixed;
         font-family: var(--helv);
         -webkit-font-smoothing: antialiased;
       }
@@ -46,9 +46,9 @@
 
       /* ---------- 로고 ---------- */
       #logo {
-        left: 0;
-        top: 0;
-        width: 827px;
+        left: -16px;
+        top: -12px;
+        width: 857.5px;
         z-index: 5;
         cursor: pointer;
         transition: transform 0.3s;
@@ -57,65 +57,65 @@
         transform: rotate(-1.5deg) scale(1.02);
       }
 
-      /* ---------- 왼쪽 메뉴 ---------- */
+      /* ---------- 왼쪽 메뉴 (보내준 메뉴 이미지 + 누르는 자리) ---------- */
       #side {
         left: 36.5px;
         top: 188.5px;
         width: 118px;
-        height: 2000px; /* 아래는 JS가 창 끝까지 맞춰요 */
-        background: var(--gray);
-        border: 0.5px solid var(--pink);
-        box-sizing: border-box;
         z-index: 6;
-        color: var(--blue);
       }
-      #side .title {
+      #side img {
+        width: 118px;
+      }
+      #side .hit {
         position: absolute;
-        left: 0;
-        right: 0;
-        top: 9px;
-        text-align: center;
-        font-size: 13px;
-        letter-spacing: 0.03em;
         cursor: pointer;
-        white-space: nowrap;
       }
-      #side nav {
+      #side .hit.title {
+        left: 8px;
+        top: 7px;
+        width: 102px;
+        height: 18px;
+      }
+      #side .hit.link {
+        left: 13px;
+        width: 70px;
+        height: 16px;
+      }
+      /* 지금 보는 메뉴 / 마우스 올린 메뉴 옆에 작은 하트 */
+      #side .hit.link::after {
+        content: "";
         position: absolute;
-        left: 16px;
-        top: 33px;
-        display: flex;
-        flex-direction: column;
-        gap: 6.6px;
+        top: 3px;
+        width: 11px;
+        height: 9px;
+        background: url(assets/heart_small.png) center / contain no-repeat;
+        opacity: 0;
+        transform: scale(0.4);
+        transition:
+          opacity 0.2s,
+          transform 0.25s cubic-bezier(0.2, 1.8, 0.4, 1);
       }
-      #side nav a {
-        font-size: 9.2px;
-        letter-spacing: 0.04em;
-        color: var(--blue);
-        text-decoration: underline;
-        text-underline-offset: 1.5px;
-        text-decoration-thickness: 0.5px;
-        cursor: pointer;
-        line-height: 14px;
-        width: fit-content;
-        transition: color 0.15s;
+      #side .hit.link.c1::after {
+        left: 43px;
       }
-      #side nav a:hover,
-      #side nav a.on {
-        color: var(--pink);
+      #side .hit.link.c2::after {
+        left: 28px;
       }
-      #side nav a.on::after {
-        content: " ♡";
-        text-decoration: none;
-        display: inline-block;
-        margin-left: 2px;
+      #side .hit.link.c3::after {
+        left: 52px;
+      }
+      #side .hit.link:hover::after,
+      #side .hit.link.on::after {
+        opacity: 1;
+        transform: scale(1);
       }
 
       /* ---------- 왼쪽 아래 하트 (만든 사람) ---------- */
       #credit {
-        left: 67.5px;
-        top: 486.5px;
-        width: 322px;
+        left: 66.5px;
+        top: 485px;
+        width: 323.5px;
         z-index: 7;
         transform-origin: 40% 60%;
         animation: beat 3.2s ease-in-out infinite;
@@ -164,9 +164,9 @@
 
       /* main : collect! 하트 */
       #collect {
-        left: 345px;
-        top: 95px;
-        width: 787px;
+        left: 483px;
+        top: 196px;
+        width: 545.5px;
         cursor: pointer;
         transform-origin: 55% 55%;
         transition: transform 0.35s cubic-bezier(0.2, 1.6, 0.4, 1);
@@ -176,7 +176,7 @@
       }
       #collect-hint {
         left: 690px;
-        top: 742px;
+        top: 735px;
         font-family: var(--cond);
         font-weight: 700;
         font-stretch: condensed;
@@ -191,20 +191,29 @@
         opacity: 1;
       }
 
+      /* 스티커: 마우스를 올리면 흔들 */
+      .st {
+        z-index: 2;
+        transition: transform 0.3s cubic-bezier(0.2, 1.8, 0.4, 1);
+      }
+      .st:hover {
+        transform: rotate(-8deg) scale(1.12);
+      }
+
       /* concept : 카드 이미지 */
       #concept-card {
-        left: 367.5px;
-        top: 129.5px;
-        width: 799.5px;
+        left: 380.5px;
+        top: 129px;
+        width: 780px;
       }
 
       /* story / video : 목업 카드 (나중에 그래픽으로 바꿀 자리) */
       .card {
         position: absolute;
-        left: 400px;
-        top: 150px;
-        width: 720px;
-        height: 700px;
+        left: 420px;
+        top: 190px;
+        width: 700px;
+        height: 640px;
         transform: rotate(-8deg);
         transform-origin: 50% 50%;
         border-radius: 46px;
@@ -325,12 +334,11 @@
 
       <!-- 왼쪽 메뉴 -->
       <div id="side" class="abs">
-        <div class="title" data-go="main">Cute♡Collect</div>
-        <nav>
-          <a data-go="concept">concept</a>
-          <a data-go="story">story</a>
-          <a data-go="video">play video</a>
-        </nav>
+        <img src="assets/side.png" alt="Cute♡Collect · concept · story · play video" />
+        <span class="hit title" data-go="main" title="home"></span>
+        <span class="hit link c1" data-go="concept" style="top: 32px"></span>
+        <span class="hit link c2" data-go="story" style="top: 53px"></span>
+        <span class="hit link c3" data-go="video" style="top: 73px"></span>
       </div>
 
       <img id="credit" class="abs" src="assets/credit.png" alt="designed by kangjooyeon" />
@@ -339,11 +347,16 @@
       <section class="page" id="p-main">
         <img id="collect" class="abs" src="assets/collect.png" alt="collect!" />
         <div id="collect-hint" class="abs">click to open the app♡</div>
+        <img class="abs st" src="assets/st_plush.png" alt="" style="left: 353px; top: 260px; width: 220.5px" />
+        <img class="abs st" src="assets/st_man.png" alt="" style="left: 624px; top: 129.5px; width: 85.5px" />
+        <img class="abs st" src="assets/st_rilakkuma.png" alt="" style="left: 968.5px; top: 105px; width: 167.5px" />
+        <img class="abs st" src="assets/st_pretzel.png" alt="" style="left: 815px; top: 566.5px; width: 119px" />
+        <img class="abs st" src="assets/st_edelweiss.png" alt="" style="left: 469px; top: 641px; width: 247px" />
       </section>
 
       <!-- 2. concept -->
       <section class="page" id="p-concept">
-        <img id="concept-card" class="abs" src="assets/concept.png" alt="concept" />
+        <img id="concept-card" class="abs" src="assets/concept_card.png" alt="concept" />
       </section>
 
       <!-- 3. story (목업) -->
@@ -397,10 +410,6 @@
         const left = (innerWidth - W * s) / 2;
         const top = innerHeight - H * s;
         stage.style.transform = `translate(${left}px, ${top}px) scale(${s})`;
-        document.body.style.backgroundSize = `${W * s}px ${H * s}px`;
-        document.body.style.backgroundPosition = `${left}px ${top}px`;
-        // 메뉴 상자는 창 아래 끝까지
-        side.style.height = H - 188.5 + 40 + "px";
       }
       addEventListener("resize", fit);
       fit();
@@ -426,7 +435,7 @@
         setTimeout(() => pages[name].classList.add("on"), prev ? 120 : 0);
         cur = name;
         document
-          .querySelectorAll("#side nav a")
+          .querySelectorAll("#side .hit.link")
           .forEach((a) => a.classList.toggle("on", a.dataset.go === name));
         if (push) history.replaceState(null, "", name === "main" ? location.pathname : "#" + name);
       }
