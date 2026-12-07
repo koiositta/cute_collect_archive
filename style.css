@@ -319,3 +319,57 @@ img {
   top: 0;
   will-change: transform;
 }
+
+/* play video : 보내준 카드 이미지 + 흰 상자 자리에 영상 */
+#video-card {
+  left: 380.5px;
+  top: 90px;
+  width: 780px;
+}
+#vbox {
+  left: 500.8px;
+  top: 370px;
+  width: 555.4px;
+  height: 327.4px;
+  border-radius: 31px;
+  overflow: hidden;
+  background: #fff;
+  -webkit-mask-image: -webkit-radial-gradient(white, black); /* 사파리 둥근 모서리 */
+}
+#vid {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+/* 가운데 하트 재생 버튼 */
+#vbox .play {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 92px;
+  height: 84px;
+  margin: -42px 0 0 -46px;
+  border-radius: 0;
+  box-shadow: none;
+  background: url(assets/heart_small.png) center / contain no-repeat;
+  filter: drop-shadow(0 0 0 #fff) drop-shadow(0 3px 0 #e8a8e5);
+  transition: transform 0.25s cubic-bezier(0.2, 1.8, 0.4, 1), opacity 0.3s;
+}
+#vbox .play::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 44%;
+  transform: translate(-35%, -50%);
+  border-left: 20px solid #fff;
+  border-top: 12px solid transparent;
+  border-bottom: 12px solid transparent;
+}
+#vbox .play:hover {
+  transform: scale(1.12);
+}
+#vbox.playing .play {
+  opacity: 0;
+  pointer-events: none;
+}

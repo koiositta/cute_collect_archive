@@ -37,19 +37,16 @@ function go(name, push = true) {
   // 들어오는 페이지는 살짝 늦게 (나가는 게 먼저 보이게)
   setTimeout(() => pages[name].classList.add("on"), prev ? 120 : 0);
   cur = name;
+  const v = document.getElementById("vid");
+  if (name !== "video" && v && !v.paused) v.pause();
   document
     .querySelectorAll("#side .hit.link")
     .forEach((a) => a.classList.toggle("on", a.dataset.go === name));
-  if (push)
-    history.replaceState(
-      null,
-      "",
-      name === "main" ? location.pathname : "#" + name,
-    );
+  if (push) history.replaceState(null, "", name === "main" ? location.pathname : "#" + name);
 }
-document
-  .querySelectorAll("[data-go]")
-  .forEach((el) => el.addEventListener("click", () => go(el.dataset.go)));
+document.querySelectorAll("[data-go]").forEach((el) =>
+  el.addEventListener("click", () => go(el.dataset.go)),
+);
 go(location.hash.slice(1) || "main", false);
 
 // collect! 하트를 누르면 베타 열기
@@ -57,20 +54,17 @@ document.getElementById("collect").addEventListener("click", () => {
   window.open(BETA_URL, "_blank");
 });
 
-// 영상: 파일이 있으면 재생, 없으면 안내
+// 영상: 하트 재생 버튼을 누르면 카드 안에서 재생
+const vbox = document.getElementById("vbox");
+const vid = document.getElementById("vid");
 document.getElementById("play").addEventListener("click", () => {
-  const box = document.getElementById("vbox");
-  const v = document.createElement("video");
-  v.src = "assets/cute_collect.mp4";
-  v.controls = true;
-  v.autoplay = true;
-  v.playsInline = true;
-  v.onerror = () => {
-    box.innerHTML =
-      '<div style="color:#ff0090;font-weight:700;text-align:center">video coming soon♡<br><small>assets/cute_collect.mp4</small></div>';
-  };
-  box.innerHTML = "";
-  box.appendChild(v);
+  vid.controls = true;
+  vid.play();
+  vbox.classList.add("playing");
+});
+vid.addEventListener("error", () => {
+  vbox.innerHTML =
+    '<div style="height:100%;display:grid;place-items:center;color:#ff0090;font-weight:700;text-align:center">video coming soon♡<br><small>assets/cute_collect.mp4</small></div>';
 });
 
 // 앱처럼 작은 하트들이 떠다님
