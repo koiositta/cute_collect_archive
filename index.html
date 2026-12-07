@@ -1,0 +1,496 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Cute♡Collect — archive</title>
+    <link rel="icon" href="data:," />
+    <style>
+      /* 디자인 기준 크기: 1176 x 784 (시안 2352 x 1568의 절반)
+         → 창 크기에 맞춰 통째로 확대·축소돼요 */
+      :root {
+        --pink: #ff0090;
+        --blue: #0084cf;
+        --gray: #e6e6e6;
+        --mint: #76ece4;
+        --helv: "Helvetica Neue", Helvetica, Arial, sans-serif;
+        --cond: "HelveticaNeue-CondensedBold", "Helvetica Neue", Helvetica,
+          "Arial Narrow", Arial, sans-serif;
+      }
+      html,
+      body {
+        margin: 0;
+        height: 100%;
+        overflow: hidden;
+        background: #fdd4f2 url(assets/bg.jpg) 0 0 / 1176px 784px repeat;
+        font-family: var(--helv);
+        -webkit-font-smoothing: antialiased;
+      }
+      img {
+        display: block;
+        user-select: none;
+        -webkit-user-drag: none;
+      }
+
+      #stage {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 1176px;
+        height: 784px;
+        transform-origin: 0 0;
+      }
+      .abs {
+        position: absolute;
+      }
+
+      /* ---------- 로고 ---------- */
+      #logo {
+        left: 0;
+        top: 0;
+        width: 827px;
+        z-index: 5;
+        cursor: pointer;
+        transition: transform 0.3s;
+      }
+      #logo:hover {
+        transform: rotate(-1.5deg) scale(1.02);
+      }
+
+      /* ---------- 왼쪽 메뉴 ---------- */
+      #side {
+        left: 36.5px;
+        top: 188.5px;
+        width: 118px;
+        height: 2000px; /* 아래는 JS가 창 끝까지 맞춰요 */
+        background: var(--gray);
+        border: 0.5px solid var(--pink);
+        box-sizing: border-box;
+        z-index: 6;
+        color: var(--blue);
+      }
+      #side .title {
+        position: absolute;
+        left: 0;
+        right: 0;
+        top: 9px;
+        text-align: center;
+        font-size: 13px;
+        letter-spacing: 0.03em;
+        cursor: pointer;
+        white-space: nowrap;
+      }
+      #side nav {
+        position: absolute;
+        left: 16px;
+        top: 33px;
+        display: flex;
+        flex-direction: column;
+        gap: 6.6px;
+      }
+      #side nav a {
+        font-size: 9.2px;
+        letter-spacing: 0.04em;
+        color: var(--blue);
+        text-decoration: underline;
+        text-underline-offset: 1.5px;
+        text-decoration-thickness: 0.5px;
+        cursor: pointer;
+        line-height: 14px;
+        width: fit-content;
+        transition: color 0.15s;
+      }
+      #side nav a:hover,
+      #side nav a.on {
+        color: var(--pink);
+      }
+      #side nav a.on::after {
+        content: " ♡";
+        text-decoration: none;
+        display: inline-block;
+        margin-left: 2px;
+      }
+
+      /* ---------- 왼쪽 아래 하트 (만든 사람) ---------- */
+      #credit {
+        left: 67.5px;
+        top: 486.5px;
+        width: 322px;
+        z-index: 7;
+        transform-origin: 40% 60%;
+        animation: beat 3.2s ease-in-out infinite;
+      }
+      @keyframes beat {
+        0%,
+        100% {
+          transform: scale(1);
+        }
+        8% {
+          transform: scale(1.025);
+        }
+        16% {
+          transform: scale(1);
+        }
+        24% {
+          transform: scale(1.02);
+        }
+        32% {
+          transform: scale(1);
+        }
+      }
+
+      /* ---------- 페이지들 ---------- */
+      .page {
+        position: absolute;
+        inset: 0;
+        z-index: 3;
+        pointer-events: none;
+        opacity: 0;
+        transform: translate(40px, 30px) rotate(3deg) scale(0.92);
+        transition:
+          opacity 0.45s ease,
+          transform 0.55s cubic-bezier(0.2, 1.4, 0.4, 1);
+      }
+      .page.on {
+        pointer-events: auto;
+        opacity: 1;
+        transform: none;
+      }
+      .page.leave {
+        opacity: 0;
+        transform: translate(-30px, -20px) rotate(-3deg) scale(0.95);
+        transition-duration: 0.3s;
+      }
+
+      /* main : collect! 하트 */
+      #collect {
+        left: 345px;
+        top: 95px;
+        width: 787px;
+        cursor: pointer;
+        transform-origin: 55% 55%;
+        transition: transform 0.35s cubic-bezier(0.2, 1.6, 0.4, 1);
+      }
+      #collect:hover {
+        transform: scale(1.03) rotate(-1deg);
+      }
+      #collect-hint {
+        left: 690px;
+        top: 742px;
+        font-family: var(--cond);
+        font-weight: 700;
+        font-stretch: condensed;
+        font-size: 15px;
+        color: var(--pink);
+        opacity: 0;
+        transition: opacity 0.3s;
+        pointer-events: none;
+        white-space: nowrap;
+      }
+      #collect:hover + #collect-hint {
+        opacity: 1;
+      }
+
+      /* concept : 카드 이미지 */
+      #concept-card {
+        left: 367.5px;
+        top: 129.5px;
+        width: 799.5px;
+      }
+
+      /* story / video : 목업 카드 (나중에 그래픽으로 바꿀 자리) */
+      .card {
+        position: absolute;
+        left: 400px;
+        top: 150px;
+        width: 720px;
+        height: 700px;
+        transform: rotate(-8deg);
+        transform-origin: 50% 50%;
+        border-radius: 46px;
+        background: var(--mint);
+        box-shadow:
+          0 0 0 3px #fff,
+          0 0 0 8px #8ed9c4,
+          0 0 0 13px #d2e9ff,
+          0 0 0 19px #e8a8e5;
+      }
+      .card .big {
+        position: absolute;
+        right: -20px;
+        top: -70px;
+        font-family: var(--cond);
+        font-weight: 700;
+        font-stretch: condensed;
+        font-size: 150px;
+        line-height: 1;
+        color: #fff;
+        -webkit-text-stroke: 1.5px var(--pink);
+        transform: scaleY(1.35);
+        transform-origin: 100% 0;
+        letter-spacing: -0.02em;
+      }
+      .card .body {
+        position: absolute;
+        left: 70px;
+        right: 70px;
+        top: 190px;
+        color: var(--pink);
+        font-size: 13px;
+        line-height: 1.9;
+      }
+      .card .body .row {
+        display: flex;
+        gap: 10px;
+        align-items: flex-start;
+        margin-bottom: 18px;
+      }
+      .card .body .row::before {
+        content: "❤";
+        font-size: 16px;
+        line-height: 1.5;
+      }
+      .card .body b {
+        font-weight: 700;
+      }
+      .soon {
+        display: inline-block;
+        margin-top: 6px;
+        font-family: var(--cond);
+        font-weight: 700;
+        font-stretch: condensed;
+        font-size: 16px;
+        color: #fff;
+        background: var(--pink);
+        border-radius: 999px;
+        padding: 2px 14px;
+      }
+      .video-box {
+        margin-top: 4px;
+        width: 100%;
+        aspect-ratio: 16 / 9;
+        background: #fff;
+        border-radius: 26px;
+        box-shadow:
+          0 0 0 3px #fff,
+          0 0 0 6px #e8a8e5;
+        display: grid;
+        place-items: center;
+        overflow: hidden;
+      }
+      .video-box video {
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+      }
+      .play {
+        width: 96px;
+        height: 96px;
+        border-radius: 50%;
+        background: var(--pink);
+        display: grid;
+        place-items: center;
+        color: #fff;
+        font-size: 40px;
+        box-shadow:
+          0 0 0 4px #fff,
+          0 0 0 8px #8ed9c4,
+          0 0 0 12px #e8a8e5;
+        cursor: pointer;
+        transition: transform 0.2s;
+      }
+      .play:hover {
+        transform: scale(1.08);
+      }
+
+      /* ---------- 떠다니는 작은 하트 ---------- */
+      #hearts {
+        position: fixed;
+        inset: 0;
+        pointer-events: none;
+        z-index: 20;
+        overflow: hidden;
+      }
+      #hearts img {
+        position: absolute;
+        left: 0;
+        top: 0;
+        will-change: transform;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="stage">
+      <img id="logo" class="abs" src="assets/logo.png" alt="Cute♡Collect" data-go="main" />
+
+      <!-- 왼쪽 메뉴 -->
+      <div id="side" class="abs">
+        <div class="title" data-go="main">Cute♡Collect</div>
+        <nav>
+          <a data-go="concept">concept</a>
+          <a data-go="story">story</a>
+          <a data-go="video">play video</a>
+        </nav>
+      </div>
+
+      <img id="credit" class="abs" src="assets/credit.png" alt="designed by kangjooyeon" />
+
+      <!-- 1. 메인 -->
+      <section class="page" id="p-main">
+        <img id="collect" class="abs" src="assets/collect.png" alt="collect!" />
+        <div id="collect-hint" class="abs">click to open the app♡</div>
+      </section>
+
+      <!-- 2. concept -->
+      <section class="page" id="p-concept">
+        <img id="concept-card" class="abs" src="assets/concept.png" alt="concept" />
+      </section>
+
+      <!-- 3. story (목업) -->
+      <section class="page" id="p-story">
+        <div class="card">
+          <div class="big">story</div>
+          <div class="body">
+            <div class="row">
+              <div><b>"친구 사진에 한마디씩 남기고 싶어"</b> → 어떤 말을 써도 끝에 ♡가 붙는 코멘트</div>
+            </div>
+            <div class="row">
+              <div><b>"내 점수만 들어가는 건 아쉬워"</b> → 친구도 점수를 주고, 평균으로 랭킹</div>
+            </div>
+            <div class="row">
+              <div><b>Safari와 홈 화면 앱을 다른 사람으로 인식</b> → 같은 닉네임이면 같은 계정으로 연결</div>
+            </div>
+            <div class="row">
+              <div><b>사진에 더 가볍게 반응하고 싶어</b> → 한 번 탭으로 붙이는 스티커</div>
+            </div>
+            <span class="soon">story — coming soon♡</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. play video (목업) -->
+      <section class="page" id="p-video">
+        <div class="card">
+          <div class="big">video</div>
+          <div class="body" style="top: 170px">
+            <div class="video-box" id="vbox">
+              <!-- assets 폴더에 cute_collect.mp4 를 넣으면 재생돼요 -->
+              <div class="play" id="play">▶</div>
+            </div>
+            <span class="soon">real use · screen recording♡</span>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <div id="hearts"></div>
+
+    <script>
+      const W = 1176,
+        H = 784;
+      const stage = document.getElementById("stage");
+      const side = document.getElementById("side");
+
+      // 창 크기에 맞춰 시안 전체를 확대·축소 (아래쪽 기준으로 붙여서, 잘린 그래픽이 화면 끝에 닿게)
+      function fit() {
+        const s = Math.min(innerWidth / W, innerHeight / H);
+        const left = (innerWidth - W * s) / 2;
+        const top = innerHeight - H * s;
+        stage.style.transform = `translate(${left}px, ${top}px) scale(${s})`;
+        document.body.style.backgroundSize = `${W * s}px ${H * s}px`;
+        document.body.style.backgroundPosition = `${left}px ${top}px`;
+        // 메뉴 상자는 창 아래 끝까지
+        side.style.height = H - 188.5 + 40 + "px";
+      }
+      addEventListener("resize", fit);
+      fit();
+
+      // 페이지 이동 (주소 뒤 #concept 처럼 기억돼요)
+      const pages = {
+        main: document.getElementById("p-main"),
+        concept: document.getElementById("p-concept"),
+        story: document.getElementById("p-story"),
+        video: document.getElementById("p-video"),
+      };
+      let cur = null;
+      function go(name, push = true) {
+        if (!pages[name]) name = "main";
+        if (name === cur) return;
+        const prev = cur && pages[cur];
+        if (prev) {
+          prev.classList.remove("on");
+          prev.classList.add("leave");
+          setTimeout(() => prev.classList.remove("leave"), 350);
+        }
+        // 들어오는 페이지는 살짝 늦게 (나가는 게 먼저 보이게)
+        setTimeout(() => pages[name].classList.add("on"), prev ? 120 : 0);
+        cur = name;
+        document
+          .querySelectorAll("#side nav a")
+          .forEach((a) => a.classList.toggle("on", a.dataset.go === name));
+        if (push) history.replaceState(null, "", name === "main" ? location.pathname : "#" + name);
+      }
+      document.querySelectorAll("[data-go]").forEach((el) =>
+        el.addEventListener("click", () => go(el.dataset.go)),
+      );
+      go(location.hash.slice(1) || "main", false);
+
+      // collect! 하트를 누르면 실제 앱 열기
+      document.getElementById("collect").addEventListener("click", () => {
+        window.open("https://koiositta.github.io/cute_collect/", "_blank");
+      });
+
+      // 영상: 파일이 있으면 재생, 없으면 안내
+      document.getElementById("play").addEventListener("click", () => {
+        const box = document.getElementById("vbox");
+        const v = document.createElement("video");
+        v.src = "assets/cute_collect.mp4";
+        v.controls = true;
+        v.autoplay = true;
+        v.playsInline = true;
+        v.onerror = () => {
+          box.innerHTML =
+            '<div style="color:#ff0090;font-weight:700;text-align:center">video coming soon♡<br><small>assets/cute_collect.mp4</small></div>';
+        };
+        box.innerHTML = "";
+        box.appendChild(v);
+      });
+
+      // 앱처럼 작은 하트들이 떠다님
+      const layer = document.getElementById("hearts");
+      const hs = [];
+      for (let i = 0; i < 14; i++) {
+        const el = document.createElement("img");
+        el.src = "assets/heart_small.png";
+        el.alt = "";
+        layer.appendChild(el);
+        hs.push({
+          el,
+          x: Math.random(),
+          y: Math.random(),
+          v: 0.00006 + Math.random() * 0.0001,
+          a: Math.random() * 6.28,
+          w: 14 + Math.random() * 16,
+        });
+      }
+      let last = performance.now();
+      (function tick(now) {
+        const dt = Math.min(50, now - last);
+        last = now;
+        for (const h of hs) {
+          h.y -= h.v * dt;
+          h.a += 0.0012 * dt;
+          if (h.y < -0.05) {
+            h.y = 1.05;
+            h.x = Math.random();
+          }
+          h.el.style.width = h.w + "px";
+          h.el.style.transform = `translate(${h.x * innerWidth + Math.sin(h.a) * 20}px, ${
+            h.y * innerHeight
+          }px) rotate(${Math.sin(h.a * 0.7) * 14}deg)`;
+        }
+        requestAnimationFrame(tick);
+      })(last);
+    </script>
+  </body>
+</html>
